@@ -1,0 +1,106 @@
+// 顶部操作栏
+.tr-layout-header {
+  background-color: $headerBg;
+  text-align: center;
+  height: $headerHeight;
+  width: 100%;
+  flex: 0 0 auto;
+  padding: 0 !important;
+  display: flex;
+  .logo {
+    width: 200px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .switch-collapse {
+    color: #eceff1;
+    height: 48px;
+    line-height: 48px;
+    font-size: 25px;
+    margin-left: 16px;
+    cursor: pointer;
+  }
+  .sub-menu {
+    flex: 1;
+    height: 48px;
+    font-weight: bold;
+  }
+  .ps-profile {
+    box-sizing: border-box;
+    padding-right: 16px;
+    height: 48px;
+    display: flex;
+    justify-content: flex-end;
+    color: #fff;
+    align-items: center;
+
+    .notice {
+      .el-button {
+        font-weight: bold;
+      }
+      .el-button--text {
+        font-size: 20px;
+        font-weight: bold;
+        color: rgb(236, 239, 241);
+      }
+      .el-button--text:hover {
+        color: rgb(236, 239, 241);
+        // background-color: rgba(126, 188, 194, 0.32);
+      }
+    }
+
+    .img-photo {
+      width: 30px;
+      height: 30px;
+      margin-left: 24px;
+      margin-right: 5px;
+    }
+    .grid-line {
+      width: 1px;
+      height: 30px;
+      background: #ffffff;
+      opacity: 0.18;
+      margin-left: 24px;
+    }
+    .grid-menu {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 0 10px;
+      height: 100%;
+      font-size: 12px;
+
+      &:hover {
+        background: rgba(0, 0, 0, 0.2);
+      }
+    }
+
+    .el-badge__content {
+      border: none;
+    }
+    .el-badge__content.is-fixed {
+      top: 8px;
+      right: 12px;
+    }
+
+    .el-dropdown-link {
+      font-size: 12px;
+      cursor: pointer;
+      font-weight: bold;
+
+      &:hover {
+        .el-icon-arrow-down {
+          transform: rotate(180deg);
+        }
+      }
+    }
+
+    .topButonClass {
+      line-height: 18px;
+      color: #eceff1;
+      text-align: left;
+    }
+  }
+}

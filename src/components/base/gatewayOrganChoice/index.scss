@@ -1,0 +1,44 @@
+.container {
+  width: 100%;
+  height: 450px;
+  /* padding-top:-10px !important */
+}
+.orgTree {
+  width: 150px;
+  display: flex;
+  flex-direction: column;
+  .filter-tree {
+    overflow: auto;
+    margin-top: 5px;
+  }
+  .left-tab {
+    box-sizing: border-box;
+    overflow: auto;
+    height: 100%;
+  }
+}
+
+.wrapper {
+  width: 100%;
+  /* height: 300px; */
+}
+.el-dialog__body {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+.el-dialog__wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.user-choice-container {
+  margin-left: 15px;
+  padding: 0;
+}
+::v-deep .el-input__suffix {
+  display: flex;
+  .el-input__suffix-inner {
+    display: flex;
+    align-items: center;
+  }
+}

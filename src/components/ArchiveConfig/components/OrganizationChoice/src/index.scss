@@ -1,0 +1,18 @@
+.tr-org-choice-container {
+  height: 450px;
+  display: flex;
+  flex-direction: row;
+
+  .orgTree {
+    width: 300px;
+    display: flex;
+    flex-direction: column;
+    .tree-container {
+      overflow: auto;
+    }
+  }
+  .list-container {
+    flex: 1;
+    padding: 10px;
+  }
+}

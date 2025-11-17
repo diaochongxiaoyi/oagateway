@@ -1,0 +1,33 @@
+// eslint-disable-next-line eslint-comments/disable-enable-pair
+/* eslint-disable no-useless-escape */
+/*
+ * @description: 批量导入pc端仪表盘组件
+ * @Date: 2023-03-13 10:04:58
+ * @Author: xing.heng
+ * @LastEditors: Please set LastEditors
+ * @LastEditTime: 2023-11-14 14:36:39
+ */
+
+const modules = {}
+// 组件名称替换
+const replaceName = {}
+// 排除的组件
+const excludeCommponents = []
+function importComponents(files) {
+  files.keys().forEach(key => {
+    // 正则，取到./和/之间的字符串
+    const reg = new RegExp('(.\\/)(.*)(\\/)')
+    let moduleName = key.match(reg)[0].replace(/(\.\/)|(\/)|(src)/g, '')
+    // 替换组件名称
+    if (replaceName[moduleName]) {
+      moduleName = replaceName[moduleName]
+    }
+    if (!excludeCommponents.includes(moduleName)) {
+      modules[moduleName] = files(key).default
+    }
+  })
+}
+importComponents(require.context('@/designModule/BasicComponents', true, /\index.vue$/))
+importComponents(require.context('@/designModule/ListComponents', true, /\index.vue$/))
+importComponents(require.context('@/designModule/CarouselComponents', true, /\index.vue$/))
+export default modules

@@ -1,0 +1,44 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: jxcc-portal-vue
+  namespace: szhbghx-dev
+spec:
+  strategy:
+    type: RollingUpdate
+  selector:
+    matchLabels:
+      app: jxcc-portal-vue
+  replicas: 1
+  template:
+    metadata:
+      labels:
+        app: jxcc-portal-vue
+    spec:
+      containers:
+        - name: jxcc-portal-vue
+          image: harbor.jxcc.com/szhbghx/jxcc-portal-vue-dev:SNAPSHOT-DEV-$BUILD_NUMBER
+          ports:
+            - containerPort: 80
+          resources:
+            limits:
+              cpu: 100m
+              memory: 200Mi
+            requests:
+              cpu: 100m
+              memory: 100Mi
+          volumeMounts:
+            - mountPath: /var/log/nginx
+              name: nginxlog
+            - mountPath: /etc/nginx/conf.d/nginx.conf
+              name: portal-oagateway-front-nginx-config
+              subPath: nginx.conf
+      volumes:
+        - name: nginxlog
+          emptyDir: { }
+        - name: portal-oagateway-front-nginx-config
+          configMap:
+            name: portal-oagateway-front-nginx-config
+            items:
+              - key: nginx.conf
+                path: nginx.conf

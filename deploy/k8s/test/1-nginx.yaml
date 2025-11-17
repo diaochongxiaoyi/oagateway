@@ -1,0 +1,137 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: portal-oagateway-front-nginx-test-config
+  namespace: szhbghx-test
+data:
+  nginx.conf: |
+    server_names_hash_bucket_size 256; # 增加server_name最大长度
+
+    upstream ipaasGateway{
+      server jxcc-gateway.jxcc-common;
+    }
+
+    upstream oaGateway{
+      server jxcc-portal-gateway.szhbghx-test;
+    }
+
+    upstream ssoGateway{
+      server jxcc-gateway.jxcc-common;
+    }
+
+    #流程审批
+    upstream ipaasWorkFlowGateWay{
+      server jxcc-baseplatform-workflow.jxcc-common;
+    }
+
+    # 表单
+    # upstream ipaasFormGateWay{
+    #   server jxcc-baseplatform-form-server.jxcc-common;
+    # }
+
+    #流程
+    # upstream ipaasWorkFlowGateWay{
+    #   server jxcc-gateway.jxcc-common;
+    # }
+
+    include domains/*;
+      log_format api_log escape=json '$remote_addr - $remote_user [$time_local] "$request" '
+      '$status $body_bytes_sent "$http_referer" '
+      '"$http_user_agent" "$http_x_forwarded_for" "$request_body"';
+
+    server {
+      listen       80 default_server;
+      listen       [::]:80 default_server;
+      server_name  newdevoagateway.jxcc.com newtestoagateway.jxcc.com newoagateway.jxcc.com;
+      client_max_body_size 200m;
+
+      add_header Cache-Control no-cache;
+
+      include /etc/nginx/default.d/*.conf;
+      
+      proxy_set_header Cookie $http_cookie;
+      proxy_set_header X-Forwarded-Host $host;
+      proxy_set_header X-Forwarded-Server $host;
+      proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+
+      add_header 'Access-Control-Allow-Origin' '*';
+      add_header 'Access-Control-Allow-Credentials' 'true';
+      add_header 'Access-Control-Allow-Headers' 	'DNT,X-Mx-ReqToken,Keep-Alive,User-Agent,X-Requested-With,If-Modified-Since,Cache-Control,Content-Type,Authorization';
+      add_header 'Access-Control-Allow-Methods' 'GET,POST,OPTIONS';
+
+      if ($request_method = 'OPTIONS') {
+            return 204;
+      }
+
+      location / {
+        root /dist;
+        index index.html index.nginx-debian.html;
+        try_files $uri $uri/ /index.html;
+      }
+
+      location /oaportal {
+        access_log /var/log/nginx/api.access.log api_log;
+        rewrite ^.+oaportal/?(.*)$ /$1 break;
+        proxy_pass http://oaGateway;
+      }
+
+        location /oaEmail {
+        access_log /var/log/nginx/api.access.log api_log;
+        rewrite ^.+oaEmail/?(.*)$ /$1 break;
+        proxy_pass http://oaGateway;
+      }
+      
+      location /gateway/user {
+        access_log /var/log/nginx/api.access.log api_log;
+        rewrite ^.+gateway/?(.*)$ /$1 break;
+        proxy_pass http://ssoGateway;
+      }
+      location /group1 {
+        access_log /var/log/nginx/api.access.log api_log;
+        proxy_pass http://10.99.186.28:80/group1;
+      }
+      location /formFile/group1 {
+        access_log /var/log/nginx/api.access.log api_log;
+        proxy_pass http://10.99.186.28:80/group1;
+      }
+      location /formgateway {
+        access_log /var/log/nginx/api.access.log api_log;
+        rewrite ^.+gateway/?(.*)$ /$1 break;
+        proxy_pass http://ipaasGateway;
+      }
+       #流程平台
+      location /workflowgateway/baseplatformWorkflow {
+        access_log /var/log/nginx/api.access.log api_log;
+        rewrite ^.+gateway/?(.*)$ /$1 break;
+        proxy_pass http://ipaasGateway;
+      }
+       #流程审批
+      location /workflowgateway/workflow {
+        access_log /var/log/nginx/api.access.log api_log;
+        rewrite ^.+gateway/?(.*)$ /$1 break;
+        proxy_pass http://ipaasWorkFlowGateWay;
+      }
+
+      location /gateway {
+        access_log /var/log/nginx/api.access.log api_log;
+        rewrite ^.+gateway/?(.*)$ /$1 break;
+        proxy_pass http://ipaasGateway;
+      }
+
+      location /commonReport/ {
+        access_log /var/log/nginx/api.access.log api_log;
+        proxy_pass http://10.99.186.33:30021;
+      }
+
+      location /statistics {
+        access_log /var/log/nginx/front-monitor.access.log api_log;
+        empty_gif;
+        error_page 405 =200 $request_uri;
+      }
+
+      error_page 404 /404.html;
+      location = /40x.html {}
+
+      error_page 500 502 503 504 /50x.html;
+      location = /50x.html {}
+    }

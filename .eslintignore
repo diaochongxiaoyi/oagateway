@@ -1,0 +1,12 @@
+build/*.js
+src/assets
+public
+dist
+lib
+src/utils/action.js
+src/router/auto.js
+.prettierrc
+.eslintrc.js
+src/components/SignFile/sealUtils
+src/utils/jbig2
+src/utils/ofd

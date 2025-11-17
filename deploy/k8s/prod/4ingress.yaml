@@ -1,0 +1,16 @@
+apiVersion: extensions/v1beta1
+kind: Ingress
+metadata:
+  name: jxcc-pc-template
+  namespace: common
+  annotations:
+    nginx.ingress.kubernetes.io/proxy-body-size: '100m'
+spec:
+  rules:
+    - host: demo.jxcc.com
+      http:
+        paths:
+          - path: /
+            backend:
+              serviceName: jxcc-pc-template
+              servicePort: 80

@@ -1,0 +1,16 @@
+apiVersion: extensions/v1beta1
+kind: Ingress
+metadata:
+  name: jxcc-portal-vue
+  namespace: szhbghx-dev
+  annotations:
+    nginx.ingress.kubernetes.io/proxy-body-size: "100m"
+spec:
+  rules:
+    - host: devoagateway.jxcc.com
+      http:
+        paths:
+          - path: /
+            backend:
+              serviceName: jxcc-portal-vue
+              servicePort: 80

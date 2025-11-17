@@ -1,0 +1,32 @@
+<!--
+ * @Descripttion:
+ * @Version: 1.0
+ * @Author: lengwujun 9107193+lengwujun@user.noreply.gitee.com
+ * @Date: 2024-12-17 10:07:16
+-->
+<script>
+  const oWin = window
+  oWin.addEventListener('afterprint', function () {
+    // 打印结束后，关闭当前页面
+    oWin.close()
+  })
+  oWin.document.fn = function () {
+    if (oWin) {
+      oWin.print()
+    }
+  }
+  const html = `<html><head><title>&lrm;</title>
+    <style>
+    *{
+      padding:0;
+      margin:0
+    }
+    </style>
+    </head><body>`
+  const imgSrc = window.location.search.substring(5)
+  const imgBox = `<div><img  style="width: 100%;" src="${imgSrc}" onload="fn()" /></div>`
+  oWin.document.open()
+  oWin.document.write(html)
+  oWin.document.write(imgBox)
+  oWin.document.write('</body></html>')
+</script>

@@ -1,0 +1,33 @@
+{
+  "name": "local-form-design-core",
+  "version": "1.0.4-beta.0",
+  "description": "铜锐表单设计器基础包",
+  "private": false,
+  "main": "./lib/index.umd.js",
+  "files": [
+    "lib",
+    "index.js",
+    "src",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "vue-cli-service build --target lib --name index --dest lib index.js",
+    "clear": "rimraf node_modules"
+  },
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@vue/cli-plugin-babel": "~5.0.0",
+    "@vue/cli-service": "~5.0.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "http://10.99.180.187:8081/repository/npm-hosted/"
+  },
+  "dependencies": {
+    "@coders-tm/vue-number-format": "^3.34.0",
+    "@jxcc/tr-component-onlyoffice": "^1.0.1",
+    "@jxcc/tr-component-rich-editor": "1.0.0-beta.2",
+    "math-expression-evaluator": "^2.0.4"
+  }
+}

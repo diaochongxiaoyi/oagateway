@@ -1,0 +1,22 @@
+{
+  "name": "@jxcc/tr-utils",
+  "version": "1.0.0",
+  "description": "铜锐前端utils集合",
+  "private": false,
+  "main": "index.js",
+  "scripts": {
+    "build": "vue-cli-service build --target lib --name index --dest lib index.js",
+    "clear": "rimraf node_modules"
+  },
+  "author": "",
+  "license": "ISC",
+  "publishConfig": {
+    "access": "public",
+    "registry": "http://10.99.180.187:8081/repository/npm-hosted/"
+  },
+  "dependencies": {
+    "lodash.clonedeep": "^4.5.0",
+    "nanoid": "^5.0.1",
+    "pinyin-pro": "^3.17.0"
+  }
+}

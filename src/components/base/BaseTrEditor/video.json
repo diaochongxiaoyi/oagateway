@@ -1,0 +1,22 @@
+[
+    {
+        "delFlag": null,
+        "createBy": null,
+        "createTime": null,
+        "updateBy": null,
+        "updateTime": null,
+        "id": 3,
+        "md5": "f13004eed4251c602bbe15737e8a1ecb",
+        "businessTable": null,
+        "businessId": null,
+        "businessType": null,
+        "fileName": "big_buck_bunny.mp4",
+        "fileSize": "5510872",
+        "fileType": ".mp4",
+        "fileUri": "group1/M00/01/22/CmO6JWRCP4mEW_-CAAAAAIW4kSw.f13004",
+        "filePath": "http://10.99.186.37:80/group1/M00/01/22/CmO6JWRCP4mEW_-CAAAAAIW4kSw.f13004",
+        "updateByName": null,
+        "createByName": null,
+        "flag": "updata"
+    }
+]

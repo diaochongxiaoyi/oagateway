@@ -1,0 +1,94 @@
+.el-input__inner,
+.el-button {
+  border-radius: 2px !important;
+}
+.el-table {
+  // color: #666666 !important;
+  font-size: 14px;
+}
+.el-pagination {
+  font-weight: 400 !important;
+}
+.el-pagination button,
+.el-pagination span:not([class*='suffix']),
+.el-pagination__sizes .el-input .el-input__inner,
+.el-pager li {
+  font-size: 14px !important;
+}
+// 分页
+.el-pagination {
+  text-align: right;
+  margin-top: 10px;
+}
+
+.el-dialog__header {
+  background-color: #fafafa;
+  margin-bottom: 10px;
+  padding: 10px !important;
+}
+.el-dialog__headerbtn {
+  top: 10px !important;
+}
+::v-deep .el-table__fixed-right {
+  height: 100% !important;
+}
+
+.el-link {
+  line-height: 25px !important;
+}
+.el-form-item--mini.el-form-item,
+.el-form-item--small.el-form-item {
+  margin-bottom: 16px !important;
+}
+
+.el-tooltip__popper {
+  max-width: 50%;
+}
+
+.el-image-viewer__close {
+  top: 62px !important;
+}
+.el-form-item__label {
+  color: #333 !important;
+}
+
+.el-input__inner {
+  color: #333 !important;
+}
+.el-tag {
+  border-radius: 12px !important;
+  padding: 0 8px !important;
+}
+
+.el-timeline-item__node {
+  margin-left: 2px !important;
+}
+
+.el-timeline-item__tail {
+  left: 6px !important;
+}
+
+.el-dialog__title {
+  font-size: 16px !important;
+  padding: 0 10px;
+}
+.el-dialog__headerbtn {
+  margin-top: 5px;
+}
+
+/*ie11 hack*/
+@media screen and (-ms-high-contrast: active), (-ms-high-contrast: none) {
+  .el-table__header {
+    width: 100% !important;
+  }
+  .el-table__body {
+    width: 100% !important;
+  }
+}
+
+tbody {
+  width: 100% !important;
+}
+.el-table__row {
+  width: 100% !important;
+}

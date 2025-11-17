@@ -1,0 +1,47 @@
+@mixin clearfix {
+  &:after {
+    content: '';
+    display: table;
+    clear: both;
+  }
+}
+
+@mixin scrollBar {
+  &::-webkit-scrollbar-track-piece {
+    background: #d3dce6;
+  }
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+  &::-webkit-scrollbar-thumb {
+    background: #99a9bf;
+    border-radius: 20px;
+  }
+}
+@mixin b($block) {
+  $B: 't-' + $block !global;
+  .#{$B} {
+    @content;
+  }
+}
+@mixin position($position: absolute, $long: 0) {
+  margin: auto;
+  position: $position;
+  top: $long;
+  left: $long;
+  right: $long;
+  bottom: $long;
+}
+
+@mixin flexCenter($direction: column) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: $direction;
+}
+
+@mixin relative {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}

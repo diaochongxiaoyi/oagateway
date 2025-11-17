@@ -1,0 +1,187 @@
+#app {
+  // 主体区域
+  .main-container {
+    min-height: 100%;
+    transition: margin-left 0.28s;
+    margin-left: $sideBarWidth;
+    position: relative;
+    background-color: #ededed;
+  }
+
+  // 侧边栏
+  .sidebar-container {
+    transition: width 0.28s;
+    width: $sideBarWidth !important;
+    height: 100%;
+    position: fixed;
+    font-size: 0px;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 1001;
+    overflow: hidden;
+    background-color: $menuBg;
+    padding-bottom: $headerHeight;
+    //reset element-ui css
+    .horizontal-collapse-transition {
+      transition: 0s width ease-in-out, 0s padding-left ease-in-out, 0s padding-right ease-in-out;
+    }
+    .el-scrollbar {
+      height: 100%;
+    }
+    .scrollbar-wrapper {
+      overflow-x: hidden !important;
+      .el-scrollbar__view {
+        height: 100%;
+      }
+    }
+    .el-scrollbar__bar.is-vertical {
+      right: 0px;
+    }
+    .is-horizontal {
+      display: none;
+    }
+    a {
+      display: inline-block;
+      width: 100%;
+      overflow: hidden;
+    }
+    .icon {
+      margin-right: 8px;
+      font-size: 22px;
+    }
+    .el-menu {
+      border: none;
+      height: 100%;
+      width: 100% !important;
+      background: $menuBg !important;
+    }
+  }
+  .hide-sidebar {
+    .sidebar-container {
+      width: $hideSidebarWidth !important;
+    }
+    .main-container {
+      margin-left: $hideSidebarWidth;
+    }
+    .submenu-title-noDropdown {
+      padding-left: 10px !important;
+      position: relative;
+      .el-tooltip {
+        padding: 0 20px !important;
+      }
+    }
+    .el-submenu {
+      overflow: hidden;
+      & > .el-submenu__title {
+        padding-left: 20px !important;
+        .el-submenu__icon-arrow {
+          display: none;
+        }
+      }
+    }
+    .el-menu--collapse {
+      width: $hideSidebarWidth;
+      .el-submenu {
+        & > .el-submenu__title {
+          & > span {
+            height: 0;
+            width: 0;
+            overflow: hidden;
+            visibility: hidden;
+            display: inline-block;
+          }
+        }
+      }
+    }
+  }
+
+  // 菜单 展开
+  .sidebar-container {
+    .menu-wrapper,
+    .nest-menu {
+      .el-submenu {
+        &.is-opened {
+          background: $subMenuBg;
+        }
+        .el-menu--inline {
+          background: $subMenuBg !important;
+        }
+      }
+      .el-submenu > .el-submenu__title,
+      .el-menu-item {
+        height: $menuHeight;
+        line-height: $menuHeight;
+        color: $menuText !important;
+        .i-icon {
+          color: $menuText !important;
+        }
+        &:hover {
+          background-color: $menuHover !important;
+          color: $menuActiveText !important;
+          .i-icon {
+            color: $menuActiveText !important;
+          }
+          .el-submenu__icon-arrow {
+            color: $menuActiveText !important;
+          }
+        }
+        &.is-active {
+          color: $menuActiveText !important;
+          background-color: $menuHover !important;
+
+          .i-icon {
+            color: $menuActiveText !important;
+          }
+        }
+      }
+    }
+  }
+  .el-menu--collapse .el-menu .el-submenu {
+    width: $sideBarWidth !important;
+  }
+  .withoutAnimation {
+    .main-container,
+    .sidebar-container {
+      transition: none;
+    }
+  }
+}
+
+.el-menu--vertical {
+  & > .el-menu {
+    .svg-icon {
+      margin-right: 16px;
+    }
+    .menu-wrapper,
+    .nest-menu {
+      .el-submenu > .el-submenu__title,
+      .el-menu-item {
+        background-color: $subMenuBg !important;
+        color: $menuText !important;
+        height: $menuHeight;
+        line-height: $menuHeight;
+        .i-icon {
+          color: $menuText !important;
+        }
+        &:hover {
+          background-color: $menuHover !important;
+          color: $menuActiveText !important;
+          .i-icon {
+            color: $menuActiveText !important;
+          }
+          .el-submenu__icon-arrow {
+            color: $menuActiveText !important;
+          }
+        }
+        &.is-active {
+          color: $menuActiveText !important;
+          background-color: $menuHover !important;
+        }
+      }
+    }
+  }
+  .el-menu--popup {
+    padding: 0;
+  }
+}

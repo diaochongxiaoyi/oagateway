@@ -1,0 +1,38 @@
+// base color
+$blue: #324157;
+$light-blue: #3a71a8;
+$red: #c03639;
+$pink: #e65d6e;
+$green: #30b08f;
+$tiffany: #4ab7bd;
+$yellow: #fec171;
+$panGreen: #30b08f;
+$--color-nomal: #409eff !default;
+
+//==========header============//
+$headerBg: #3a4354;
+$headerHeight: 48px;
+
+//==========header============//
+
+//===========菜单=============//
+// 菜单字体颜色
+$menuText: rgba(255, 255, 255, 0.4);
+// $menuActiveText: #409eff;
+$menuActiveText: #fff;
+$subMenuActiveText: #fff;
+
+// 左侧菜单背景
+$menuBg: #212736;
+$menuHover: #409eff;
+// 左侧菜单sub背景
+$subMenuBg: #1b1f2a;
+$subMenuHover: #409eff;
+
+// 左侧菜单展开宽度
+$sideBarWidth: 200px;
+// 左侧菜单折叠宽度
+$hideSidebarWidth: 64px;
+// 左侧菜单高度
+$menuHeight: 40px;
+//===========菜单=============//

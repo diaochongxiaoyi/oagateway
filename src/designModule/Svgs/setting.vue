@@ -1,0 +1,44 @@
+<template>
+  <div class="setting-wrap">
+    <el-form ref="form" label-width="100px" label-position="left" :model="config">
+      <el-form-item label="标题" label-width="100px">
+        <el-input v-model="config.title" placeholder="请输入标题" />
+      </el-form-item>
+      <pos-wh-setting :config="config" />
+    </el-form>
+  </div>
+</template>
+<script>
+import PosWhSetting from '@/views/modules/design-manage/net-design/module/RightSetting/PosWhSetting.vue'
+export default {
+  name: 'current-time-setting',
+  components: {
+    PosWhSetting
+  },
+  data() {
+    return {
+      activeName: 'data'
+    }
+  },
+  computed: {
+    config: {
+      get() {
+        return this.$store.state.dashboard.activeItemConfig
+      },
+      set(val) {
+        this.$store.state.dashboard.activeItemConfig = val
+      }
+    }
+  },
+  watch: {},
+  mounted() {},
+  methods: {}
+}
+</script>
+
+<style lang="scss" scoped>
+@import '../assets/style/settingWrap.scss';
+.setting-wrap {
+  padding: 16px;
+}
+</style>

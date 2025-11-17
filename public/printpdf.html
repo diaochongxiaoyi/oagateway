@@ -1,0 +1,42 @@
+<html>
+<head>
+    <title>&lrm;</title>
+    <style>
+        *{
+            padding:0;
+            margin:0
+        }
+    </style>
+</head>
+<body>
+</body>
+<script>
+    const oWin = window
+    const iframeSrc = window.location.search.substring(5)
+
+    oWin.addEventListener('afterprint', function () {
+        // 打印结束后，关闭当前页面
+        oWin.close()
+    })
+
+    function previewPrint(html) {
+        const previewIframe = oWin.document.createElement('iframe');
+        previewIframe.style.width = '100vw';
+        previewIframe.style.height = '100%';
+        previewIframe.src = html + '#toolbar=0';
+        document.body.appendChild(previewIframe);
+        previewIframe.onload = () => {
+            if(oWin){
+                previewIframe.contentWindow.print()
+            }
+        };
+    }
+    oWin.document.addEventListener('DOMContentLoaded', function () {
+        debugger
+        previewPrint(iframeSrc)
+    })
+
+
+</script>
+</html>
+

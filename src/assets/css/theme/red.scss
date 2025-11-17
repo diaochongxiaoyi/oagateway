@@ -1,0 +1,45 @@
+// base color
+$blue: #324157;
+$light-blue: #3a71a8;
+$red: #c03639;
+$pink: #e65d6e;
+$green: #30b08f;
+$tiffany: #4ab7bd;
+$yellow: #fec171;
+$panGreen: #30b08f;
+$--color-nomal: #c03639 !default;
+/* 改变主题色变量 */
+$--color-primary: #c03639;
+$--color-white: #fff;
+//==========header============//
+$headerBg: $--color-primary;
+$headerHeight: 48px;
+
+//==========header============//
+
+//===========菜单=============//
+// 菜单字体颜色
+$menuText: mix($--color-white, $headerBg, 95%);
+// $menuActiveText: #409eff;
+$menuActiveText: #fff;
+$subMenuActiveText: #fff;
+
+// 左侧菜单背景
+$menuBg: mix($headerBg, $--color-white, 90%);
+$menuHover: mix($headerBg, $--color-white, 85%);
+// 左侧菜单sub背景
+$subMenuBg: mix($headerBg, $--color-white, 80%);
+$subMenuHover: mix($headerBg, $--color-white, 75%);
+
+// 左侧菜单展开宽度
+$sideBarWidth: 200px;
+// 左侧菜单折叠宽度
+$hideSidebarWidth: 64px;
+// 左侧菜单高度
+$menuHeight: 40px;
+//===========菜单=============//
+
+// @import "~element-ui/packages/theme-chalk/src/index";
+
+@import '../sidebar.scss';
+@import '../header.scss';

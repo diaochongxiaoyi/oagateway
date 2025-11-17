@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: jxcc-portal-vue
+  namespace: szhbghx-test
+spec:
+  ports:
+    - port: 80
+      protocol: TCP
+      targetPort: 80
+  selector:
+    app: jxcc-portal-vue
+  type: ClusterIP
